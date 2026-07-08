@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lunchbreak · for Lalyos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Pacifico&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kraft: #e8dcc4;
+    --kraft-dark: #c8b89a;
+    --ink: #3a2e1f;
+    --moss: #6b7a3f;
+    --mustard: #c89b3c;
+    --rust: #a64b2a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Special Elite', 'Courier New', monospace;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(168, 132, 92, 0.15), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(107, 122, 63, 0.12), transparent 45%),
+      var(--kraft);
+    background-attachment: fixed;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* paper grain texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.23  0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    pointer-events: none;
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    width: 100%;
+    background: #f3e9d2;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 3rem 2.5rem 2.5rem;
+    box-shadow:
+      8px 8px 0 var(--ink),
+      0 20px 40px rgba(58, 46, 31, 0.25);
+  }
+
+  /* torn tape at the top */
+  .tape {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 180px;
+    height: 36px;
+    background: rgba(200, 184, 154, 0.75);
+    border-left: 1px dashed rgba(58, 46, 31, 0.3);
+    border-right: 1px dashed rgba(58, 46, 31, 0.3);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .tape::before, .tape::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 14px;
+    height: 100%;
+    background:
+      linear-gradient(135deg, transparent 50%, rgba(200, 184, 154, 0.75) 50%);
+  }
+  .tape::before { left: -14px; }
+  .tape::after { right: -14px; transform: scaleX(-1); }
+
+  .stamp {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 78px;
+    height: 78px;
+    border: 2px solid var(--rust);
+    border-radius: 50%;
+    color: var(--rust);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.65rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transform: rotate(12deg);
+    opacity: 0.85;
+    font-family: 'Special Elite', monospace;
+  }
+  .stamp span {
+    border-top: 1px solid var(--rust);
+    border-bottom: 1px solid var(--rust);
+    padding: 4px 6px;
+    width: 86%;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--moss);
+    border-bottom: 1px solid var(--moss);
+    padding-bottom: 4px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 5rem);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  h1 .for {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.45em;
+    color: var(--rust);
+    display: inline-block;
+    transform: translateY(-0.4em);
+    margin: 0 0.2em;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--moss);
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: #4a3c2a;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+  }
+  .tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 4px 10px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+  }
+  .tag.organic { background: var(--moss); color: #f3e9d2; border-color: var(--moss); }
+  .tag.rust { color: var(--rust); border-color: var(--rust); }
+  .tag.mustard { background: var(--mustard); border-color: var(--mustard); }
+
+  .icons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--ink);
+  }
+  .icons svg { width: 44px; height: 44px; }
+
+  .footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--ink);
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+  }
+
+  .doodle {
+    position: absolute;
+    bottom: 14px;
+    left: 18px;
+    font-size: 0.7rem;
+    color: var(--ink);
+    opacity: 0.5;
+    transform: rotate(-4deg);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="tape"></div>
+    <div class="stamp"><span>Small<br>Batch<br>·Est. Now·</span></div>
+
+    <span class="eyebrow">Hand-crafted · Locally sourced</span>
+
+    <h1>Lunch<span class="for">for</span>break</h1>
+    <h2>~ a midday ritual for Lalyos ~</h2>
+
+    <p>
+      Slow down. Put down the laptop. Step away from the stand-up.
+      This is your <em>organic, gluten-free, ethically-sourced</em>
+      permission slip to eat something delicious.
+    </p>
+
+    <p>
+      No meetings. No Slack. No "quick syncs." Just you, a sandwich
+      you didn't microwave, and a hip flask of cold-brew.
+    </p>
+
+    <div class="meta">
+      <span class="tag organic">Organic</span>
+      <span class="tag rust">Artisan</span>
+      <span class="tag mustard">Farm-to-Table</span>
+      <span class="tag">Vegan-Optional</span>
+    </div>
+
+    <div class="icons" aria-hidden="true">
+      <!-- avocado -->
+      <svg viewBox="0 0 64 64" fill="none" stroke="#3a2e1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 6c-10 0-18 10-18 24 0 16 8 28 18 28s18-12 18-28c0-14-8-24-18-24z" fill="#6b7a3f"/>
+        <circle cx="32" cy="36" r="6" fill="#c89b3c" stroke="#3a2e1f"/>
+      </svg>
+      <!-- mustache -->
+      <svg viewBox="0 0 64 24" fill="none" stroke="#3a2e1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 6c6 0 10 4 14 8 2 2 4 4 6 4h16c2 0 4-2 6-4 4-4 8-8 14-8-2 8-10 14-20 14-4 0-8-2-10-4-2 2-6 4-10 4C14 20 6 14 4 6z" fill="#3a2e1f"/>
+      </svg>
+      <!-- fixie bike -->
+      <svg viewBox="0 0 64 64" fill="none" stroke="#a64b2a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="48" r="10"/>
+        <circle cx="50" cy="48" r="10"/>
+        <path d="M14 48l12-22h12l12 22M26 26h16M32 26v-6h8"/>
+      </svg>
+      <!-- pour-over coffee -->
+      <svg viewBox="0 0 64 64" fill="none" stroke="#3a2e1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12h24l-4 18c-1 4-4 6-8 6s-7-2-8-6l-4-18z" fill="#c89b3c"/>
+        <path d="M16 12h32"/>
+        <path d="M48 22c6 0 10 4 10 10s-4 10-10 10"/>
+        <path d="M20 46v8M32 46v8M44 46v8"/>
+      </svg>
+    </div>
+
+    <div class="footer">— made by hand, before it was cool —</div>
+    <div class="doodle">ps. bring a tote bag</div>
+  </div>
+</body>
+</html>
